@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Capella Volunteers - Registration</title>
+    <link rel="stylesheet" href="css/styles.wk09.css">
+    <style>
+        /* Additional styles for better error display */
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .field-error {
+            border: 2px solid red !important;
+        }
+        
+        .field-valid {
+            border: 2px solid green !important;
+        }
+        
+        #reg-result-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error-message-main {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+<div class="top">
+    <a class="logo" href="registration.html">CapellaVolunteers<span class="org">.org</span></a>
+</div>
+<nav>
+    <ul>
+        <!-- Links won't all work for week 9 -->
+        <li><a href="registration.html">Home</a></li>
+        <li><a href="registration.html">Invitation</a></li>
+        <li><a href="registration.html">Volunteers</a></li>
+        <li><a href="registration.html">Gallery</a></li>
+        <li><a href="registration.html">Registration</a></li>
+    </ul>
+</nav>
+<main id="form-container">
+    <!-- Form's action set to # as part of the process to prevent form submission -->
+    <form action="#" id="reg-form" class="registration-form" novalidate>
+        <label id="reg-username-label" for="reg-username-input">User Name:</label>
+        <input type="text" id="reg-username-input" placeholder="Username (required, 3 char. min.)" 
+               required minlength="3" pattern="[A-Za-z0-9]+">
+        <div class="error-message" id="username-error"></div>
+        
+        <label id="reg-password-label" for="reg-password-input">Password:</label>
+        <input type="password" id="reg-password-input" placeholder="Password (8 char. min.)" 
+               required minlength="8">
+        <div class="error-message" id="password-error"></div>
+        
+        <label id="reg-password-verify-label" for="reg-password-verify-input">Password Verify:</label>
+        <input type="password" id="reg-password-verify-input" placeholder="Verify Password" 
+               required minlength="8">
+        <div class="error-message" id="password-verify-error"></div>
+        
+        <label id="reg-first-name-label" for="reg-first-name-input">First Name:</label>
+        <input type="text" id="reg-first-name-input" placeholder="First Name (required)" 
+               required minlength="1">
+        <div class="error-message" id="first-name-error"></div>
+        
+        <label id="reg-last-name-label" for="reg-last-name-input">Last Name:</label>
+        <input type="text" id="reg-last-name-input" placeholder="Last Name (required)" 
+               required minlength="1">
+        <div class="error-message" id="last-name-error"></div>
+        
+        <label id="reg-email-label" for="reg-email-input">Email:</label>
+        <input type="email" id="reg-email-input" placeholder="Email Address (required)" 
+               required>
+        <div class="error-message" id="email-error"></div>
+        
+        <label id="reg-phone-label" for="reg-phone-input">Phone:</label>
+        <input type="text" id="reg-phone-input" placeholder="(xxx) xxx-xxxx (optional)" 
+               pattern="\([0-9]{3}\) [0-9]{3}-[0-9]{4}">
+        <div class="error-message" id="phone-error"></div>
+        
+        <label id="reg-newsletter-label">Newsletter:</label>
+        <!-- Fieldset used to group radio buttons -->
+        <fieldset id="reg-newsletter-signup">
+            <legend>Newsletter Signup</legend>
+            <label for="newsletter-yes">Yes</label>
+            <input type="radio" name="newsletter" id="newsletter-yes" value="Yes" checked>
+            <label for="newsletter-no">No</label>
+            <input type="radio" name="newsletter" id="newsletter-no" value="No">
+        </fieldset>
+        
+        <input type="submit" value="Register" id="reg-submit-button">
+        <div id="reg-result-message"></div>
+    </form>
+</main>
+
+<footer>rev. 2024 for work in IT3240</footer>
+<!-- Script should be loaded at the end of body -->
+<script src="js/registration.js"></script>
+</body>
+</html>
